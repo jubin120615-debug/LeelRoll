@@ -3,7 +3,7 @@
 ## Notes: 르엘 주사위: 템이 나오면 뜨는 입찰 · 차비 · 포기 창 + 토끼 추천 · 기록장 · 블랙리스트.
 ## Notes-enUS: Leel Roll: a cute need / greed / pass loot roll window with bunny tips, a roll log and a blacklist.
 ## Author: 슈엘
-## Version: 0.1.0
+## Version: 0.2.0
 ## Category: 르엘 UI
 ## Group: LeelUI
 ## SavedVariables: LeelRollDB
@@ -23,5 +23,6 @@ Locale.lua
 Locale_en.lua
 Gear.lua
 Roll.lua
+BlackMark.lua
 Options.lua
 Launcher.lua

@@ -7,6 +7,19 @@ if ns.OFF then return end
 local L = function(s) return ns.L and ns.L(s) or s end
 local MEDIA = ns.MEDIA
 
+-- 주사위 기록장: Leel Dungeon 이 있으면 그 창의 「주사위 기록」 탭으로 붙어요
+local tabbed = false
+if _G.LeelDungeon_AddTab then
+    tabbed = _G.LeelDungeon_AddTab({ id = "rolllog", label = L("주사위 기록"), frame = function()
+        if ns.RollLog then ns.RollLog(true) end
+        return _G.LeelUI_RollLog
+    end }) and true or false
+end
+function ns.OpenLog()
+    if tabbed and _G.LeelDungeon_Open then _G.LeelDungeon_Open("rolllog")
+    elseif ns.RollLog then ns.RollLog(true) end
+end
+
 local ev = CreateFrame("Frame")
 ev:RegisterEvent("PLAYER_LOGIN")
 ev:SetScript("OnEvent", function()
@@ -24,7 +37,7 @@ ev:SetScript("OnEvent", function()
         wantButton = function() return db.button ~= false end,
         tipLeft = function() return L("주사위 기록장") end,
         tipRight = function() return L("설정") end,
-        onLeft = function() if ns.RollLog then ns.RollLog(true) end end,
+        onLeft = function() ns.OpenLog() end,
         onRight = function() if ns.OpenOptions then ns.OpenOptions() end end,
     })
 end)

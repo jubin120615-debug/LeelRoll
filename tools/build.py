@@ -105,7 +105,7 @@ if not ns.SunipToggle then table.remove(FAN, 1) end''', name=N)
 files['Roll.lua'] = rl
 
 # ---------------------------------------------------------------- 손으로 만든 파일
-for f in ('Compat.lua', 'Options.lua', 'Launcher.lua'):
+for f in ('Compat.lua', 'Options.lua', 'Launcher.lua', 'BlackMark.lua'):
     files[f] = open(os.path.join(HERE, 'src', f), encoding='utf-8').read()
 
 # ---------------------------------------------------------------- 영어 번역: 이 애드온 글에 쓰인 것만
